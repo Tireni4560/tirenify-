@@ -1,4 +1,58 @@
-FEEDBACK TWO COLUMN STARTED
+FEEDBACK HEADER FIX COMPLETE
+
+PHASE 0 MEASUREMENTS
+
+- RUN.md: not present.
+- git status:
+  On branch main
+  Your branch is up to date with 'origin/main'.
+
+  nothing to commit, working tree clean
+- Shared header markup: feedback.html:41-61, `<header class="site-header" role="banner">` containing `.container.header-inner`.
+- Header CSS: styles.css:119-125 sets `position: fixed`, `top: 0`, `z-index: 400`, transparent bottom border, and transition; it sets no base background, background-color, opacity, backdrop-filter, height, or padding. styles.css:126-131 sets `.site-header.scrolled` background to `rgba(236, 236, 232, 0.86)`, blur(12px), and border color. styles.css:133-140 sets `.header-inner` flex layout and height 76px. styles.css:872 sets its mobile height to 64px. styles.css:292-296 sets the nav-open header background to `rgba(10, 10, 10, 0.94)` and disables backdrop-filter.
+- Header-related stacking rules: styles.css:198 gives `.mobile-toggle` z-index 500; styles.css:219 gives `.mobile-overlay` z-index 300; styles.css:981 gives the skip link z-index 900. No scroll-padding-top or scroll-margin-top rule found.
+- Shared page/body spacing: styles.css:59-63 has no body top padding or margin beyond reset. No `.page-shell` spacing rule found. styles.css:1287 sets `.page-main { padding-top: 76px; }` with mobile override 64px at 1642; feedback.html's `<main>` has `.feedback-page`, not `.page-main`. styles.css:474-476 sets `.section` padding to `clamp(5rem, 10vw, 8.5rem) 0`; at 1280px this computes to 128px top padding. No scroll-padding-top or fixed-header offset rule found.
+- Feedback classes: feedback.html:41 header `.site-header`; feedback.html:64 main `.feedback-page`; feedback.html:67 section `.section.section-company`; feedback.html:69 intro `.feedback-intro`; feedback.html:71 H1 `.hero-h1`.
+- 1280px baseline before changes: rendered header height 77px (76px inner + 1px bottom border); H1 page-top coordinate 181.19px; computed header background `rgba(0, 0, 0, 0)`; opacity 1; position `fixed`; z-index 400.
+- Scrolled baseline at scrollY=600: `feedback.html` has no `script.js` include, so the header remains class `site-header` (no `scrolled` class); computed background remains transparent `rgba(0, 0, 0, 0)`, opacity 1, position fixed, z-index 400. Screenshot of the viewport top showed the Tally form's choice text behind/overlapping the brand and navigation through the transparent header. Screenshot was captured in the browser and not saved as a workspace file.
+- PHASE 0 COMPLETE
+
+PHASE 1 COMPLETE
+
+- Cause: the shared `.section` rule supplied 128px of top padding at 1280px; the feedback intro's sticky top offset also forced it down to 120px on narrower viewports. The heading had no top margin.
+- Feedback-only rules in styles.css:1703-1710:
+  `.feedback-page .section-company { padding-top: 82px; }`
+  `.feedback-page .feedback-intro { top: 82px; }`
+  `.feedback-page .hero-h1 { margin-top: 0; }`
+  At max-width 640px, section padding and sticky top are 70px.
+- Added the existing shared `site-config.js`, `faq-data.js`, and `script.js` includes at feedback.html:150-152. All other company pages already load these scripts; this enables the page's existing reveal and header-scroll behavior. The Tally iframe and its inline script were not changed.
+- H1 page-top measurements before -> after:
+  - 375px: 173.19px -> 97.19px (header 65px; after is header + 32.19px)
+  - 768px: 173.19px -> 109.19px (header 77px; after is header + 32.19px)
+  - 1280px: 181.19px -> 109.19px (header 77px; after is header + 32.19px)
+
+PHASE 2 COMPLETE
+
+- Shared header CSS changed in styles.css:119-131 and 293-297: `.site-header` now has `background-color: #ffffff` and `z-index: 901`; `.site-header.scrolled` stays opaque white while retaining its blur; `body.nav-open .site-header` uses opaque `#0a0a0a`.
+- 901 is above the highest page content z-index measured (skip link 900); the header remains fixed. Computed opacity is 1.
+- Shared header pages affected: index.html, about.html, breach-guard.html, contact.html, faq.html, products.html, security-privacy.html, how-it-works.html, how-it-works/index.html, 404.html, and feedback.html.
+
+PHASE 3 COMPLETE
+
+- Verified locally on /feedback.html at 375px, 768px, and 1280px. At all three widths, header remains fixed, background is rgb(255, 255, 255), opacity 1, z-index 901, and horizontal scrolling is false.
+- After scrolling to 600px, screenshot review at all three widths: no page content is visible through the header.
+- H1 text is exactly “Share your digital security experience” and is visible after the existing reveal script runs. Shared header contains the expected logo and navigation.
+- Console errors: none. Console warnings: none. Tally loaded locally; no Tally network failure observed.
+- Screenshot images were captured in the browser and not written as workspace files.
+- The feedback intro/form still overlap below the header during scrolling at 768px and 1280px because the current page structure stacks them while the intro remains sticky. This layout was not changed per the hard rule; Daniel's decision is needed before addressing that separate layout issue.
+- Tally iframe attributes/title/height and inline script block are unchanged. `git diff --check` passes. No package or lock files changed.
+- `git --no-pager diff --stat` output:
+  ```
+   PROGRESS.md   | 56 +++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+   feedback.html |  3 +++
+   styles.css    | 16 +++++++++++++---
+   3 files changed, 71 insertions(+), 4 deletions(-)
+  ```
 
 
 PHASE 0 COMPLETE
