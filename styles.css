@@ -804,8 +804,7 @@ body.nav-open .trust-pill {
   }
 }
 .feedback-page .feedback-intro {
-  position: sticky;
-  top: 120px;
+  position: static;
   align-self: start;
 }
 .feedback-page .feedback-form iframe {
@@ -1702,9 +1701,7 @@ body {
 
 /* Keep the feedback heading 32px below the fixed header. */
 .feedback-page .section-company { padding-top: 82px; }
-.feedback-page .feedback-intro { top: 82px; }
 .feedback-page .hero-h1 { margin-top: 0; }
 @media (max-width: 640px) {
   .feedback-page .section-company { padding-top: 70px; }
-  .feedback-page .feedback-intro { top: 70px; }
 }

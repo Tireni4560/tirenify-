@@ -1,4 +1,49 @@
-FEEDBACK HEADER FIX COMPLETE
+FEEDBACK SCROLL FIX COMPLETE
+
+PHASE 0 FINDINGS
+
+- RUN.md is not present.
+- `git status` output:
+  ```
+  On branch main
+  Your branch is up to date with 'origin/main'.
+
+  nothing to commit, working tree clean
+  ```
+- Relevant position/top rules:
+  - styles.css:806-810, `.feedback-page .feedback-intro`: `position: sticky`, `top: 120px`, `align-self: start`.
+  - styles.css:1704-1705: feedback section top padding 82px and `.feedback-page .feedback-intro { top: 82px; }`.
+  - styles.css:1707-1709, max-width 640px: feedback section top padding 70px and intro top 70px.
+  - No position: sticky/fixed or top rule applies to `.feedback-form`, `.feedback-page`, `.section-company`, `.container`, or an ancestor wrapper. `.container` has `position: relative` only. `.site-header` is fixed at styles.css:119-121 but is a sibling, not an ancestor of the intro or form.
+- At 1280px on /feedback.html, `.feedback-intro` computed position is `sticky`; computed top is 82px.
+- H1 viewport top at scrollY=0: 109.19px. At scrollY=600: 109.19px. It stayed in the same viewport position, confirming the sticky behavior.
+- The server started for this measurement was stopped.
+- PHASE 0 COMPLETE
+
+PHASE 1 COMPLETE
+
+- Changed styles.css:806-809 so `.feedback-page .feedback-intro` uses `position: static` and retains `align-self: start`; removed the sticky-only `top: 120px`.
+- Removed the feedback-only `top: 82px` override (formerly styles.css:1705) and the max-width 640px `top: 70px` override (formerly styles.css:1709). No other intro property or shared rule was changed.
+- No other sticky rule applies to the feedback heading, intro, or form.
+
+PHASE 2 COMPLETE
+
+- At 375px: H1 top moved from 97.19px to -502.81px after scrolling 600px; `.feedback-intro` position is `static`; intro document top 70px, iframe document top 418.98px; form is below intro; sideways scrolling false.
+- At 768px: H1 top moved from 109.19px to -490.81px; position `static`; intro document top 82px, iframe document top 318.58px; form is below intro; sideways scrolling false.
+- At 1280px: H1 top moved from 109.19px to -490.81px; position `static`; intro document top 82px, iframe document top 491.72px; form is below intro; sideways scrolling false.
+- The iframe remains:
+  `<iframe data-tally-src="https://tally.so/embed/vX2xZX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0" title="Share your digital security experience"></iframe>`
+  Its inline Tally script block is unchanged.
+- Browser console errors: none. Browser console warnings: none.
+- No content was added to the extra space because the hard rules prohibit changing copy or the two-column layout.
+- The port 8080 server was stopped. No temp files were created.
+- `git --no-pager diff --stat` output:
+  ```
+   PROGRESS.md | 47 ++++++++++++++++++++++++++++++++++++++++++++++-
+   styles.css  |  5 +----
+   2 files changed, 47 insertions(+), 5 deletions(-)
+  ```
+
 
 PHASE 0 MEASUREMENTS
 
