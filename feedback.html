@@ -38,6 +38,27 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Tirenify home">
+        <img class="brand-logo brand-logo-light" src="brand/tirenify-logo-horizontal-light.svg" width="119" height="26" alt="Tirenify" />
+        <img class="brand-logo brand-logo-dark" src="brand/tirenify-logo-horizontal-dark.svg" width="119" height="26" alt="Tirenify" />
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html" aria-current="page">Feedback</a>
+        <a class="btn btn-primary btn-nav" href="https://safeyard.tirenify.app/breach-guard">Check My Email</a>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="mobile-overlay" aria-label="Open menu">
+        <span class="hamburger-line line-1"></span>
+        <span class="hamburger-line line-2"></span>
+        <span class="hamburger-line line-3"></span>
+      </button>
+    </div>
+  </header>
   <div class="page-shell feedback-iframe-wrapper">
   </div>
   <main id="main" role="main" class="feedback-page">
@@ -45,13 +66,12 @@
     <!-- Feedback section -->
     <section class="section section-company" aria-label="Share your digital security experience">
       <div class="container">
-        <div class="hero-two-col">
-          <div class="hero-text-col">
+        <div class="feedback-intro">
             <span class="eyebrow" data-reveal>Tirenify</span>
             <h1 class="hero-h1" data-reveal>Share your digital security experience</h1>
             <p class="hero-support" data-reveal>We're collecting real experiences of digital security problems people have faced. Your response helps us understand what actually happens and where better support is needed. Please avoid sharing passwords, OTPs, bank details, or other sensitive credentials.</p>
           </div>
-          <div class="hero-demo-col">
+          <div class="feedback-form">
             <!-- Tally embed -->
 <iframe data-tally-src="https://tally.so/embed/vX2xZX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0" title="Share your digital security experience"></iframe>
 <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s);}</script>

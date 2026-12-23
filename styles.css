@@ -783,6 +783,44 @@ body.nav-open .trust-pill {
   .hero-two-col { grid-template-columns: 55% 45%; gap: 48px; align-items: center; }
 }
 
+/* ===== FEEDBACK PAGE ===== */
+.feedback-page {
+  display: grid;
+  gap: 32px;
+  padding: 0 20px;
+}
+@media (min-width: 1024px) {
+  .feedback-page {
+    grid-template-columns: 1fr 1.4fr;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+}
+@media (max-width: 1023px) {
+  .feedback-page {
+    padding: 0;
+  }
+}
+.feedback-page .feedback-intro {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+.feedback-page .feedback-form iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  min-height: 600px;
+}
+
+/* On very wide screens, stretch the content area */
+@media (min-width: 1400px) {
+  .feedback-page {
+    padding: 0;
+  }
+}
+
 /* ===== EMAIL DEMO (illustrative) ===== */
 .email-demo { margin-top: 2rem; max-width: 560px; }
 .email-demo-input-row { display: flex; gap: 0.6rem; }
