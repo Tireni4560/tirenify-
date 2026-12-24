@@ -799,7 +799,7 @@ body.nav-open .trust-pill {
   display: block;
   width: 100%;
   border: 0;
-  min-height: 700px;
+  min-height: 600px;
 }
 
 /* On very wide screens, stretch the content area */

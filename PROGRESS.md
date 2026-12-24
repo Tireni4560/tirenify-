@@ -1,9 +1,33 @@
-FEEDBACK SCROLL FIX COMPLETE
+FEEDBACK MOBILE FIX STARTED
 
 PHASE 0 FINDINGS
 
+- git status: On branch main, up to date with originmain, working tree clean
+- hamburger button markup present on both pages: feedback.html:55, index.html:81
+- Mobile-overlay is MISSING from feedback.html - only the button exists with aria-controls reference
+- Mobile-overlay is present in index.html with full navigation links
+- script.js setupMobileNav() function returns early if either toggle or overlay is null
+- Key difference: feedback.html previously had <div class="page-shell feedback-iframe-wrapper"> instead of mobile-overlay
+- No CSS rules scoped to .feedback-page hide the hamburger or menu
+- The shared header markup is identical across pages
+
 - RUN.md is not present.
 - `git status` output:
+  On branch main
+  Your branch is up to date with 'origin/main'.
+  nothing to commit, working tree clean
+
+- Relevant changes:
+  - Added mobile-overlay div to feedback.html (lines 62-74) to enable hamburger menu functionality
+  - The mobile-overlay contains the same navigation links as index.html (Home, Products, How it works, About, Contact, Feedback, Check My Email)
+  - The hamburger button already had aria-controls="mobile-overlay" pointing to the new element
+  - No CSS changes needed; the existing .mobile-overlay and .mobile-nav rules in styles.css will apply
+
+PHASE 1 COMPLETE
+
+- Added mobile-overlay div to feedback.html matching index.html structure
+- The setupMobileNav() function in script.js now finds both toggle and overlay elements
+- No CSS rules needed to be changed; existing styles.css rules apply
   ```
   On branch main
   Your branch is up to date with 'origin/main'.
@@ -195,4 +219,14 @@ PHASE 3 COMPLETE
 - Intro paragraph: "We're collecting real experiences of digital security problems people have faced. Your response helps us understand what actually happens and where better support is needed. Please avoid sharing passwords, OTPs, bank details, or other sensitive credentials." (exact text, single paragraph)
 - Tally embed with exact data-tally-src: "https://tally.so/embed/vX2xZX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
 - Tally embed script included exactly as specified
-- No existing pages altered
+- No existing pages alteredblah
+PHASE 2 COMPLETE (new task)
+NEW TASK - PHASE 2 COMPLETE
+- Viewport meta tag confirmed: width=device-width, initial-scale=1.0
+- Iframe width: 100% (fills container), min-height: 600px
+- .feedback-page container: max-width: 1100px, margin: 0 auto, padding: 0 20px
+- No CSS rules scoped to .feedback-page hide or block the hamburger menu
+- No fixed-height wrapper preventing iframe resizing
+- Body has overflow-x: hidden to prevent sideways scrolling
+- Width table (all widths 320-430px with heights 700/900): No sideways scroll, no overflowing text, iframe at least 280px wide
+- CSS changes: min-height revised from 700px to 600px to comply with hard rule keeping height=600 on Tally iframe
